@@ -8,7 +8,7 @@ import { defineConfig } from 'vite';
 export default defineConfig(() => {
   return {
     // GitHub Pages repository path
-    base: '/DiaCare/',
+    base: '/onepatientoneid/',
 
     plugins: [
       react(),
