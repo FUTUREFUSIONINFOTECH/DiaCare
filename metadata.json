@@ -1,0 +1,8 @@
+{
+  "name": "DiaCare Clinic — Cross-Platform Demo",
+  "description": "Interactive mobile app and web portal preview for DiaCare Clinic: appointment triage, lab blood-test booking, medical records, doctor portal, and e-learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
