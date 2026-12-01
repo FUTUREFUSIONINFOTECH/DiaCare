@@ -15,9 +15,15 @@ import {
   PatientProfile,
 } from '../types/diacare';
 
-export const CLINIC_HERO_IMAGE = '/src/assets/images/diacare_clinic_hero_1796010752178.jpg';
-export const EBOOK_COVER_IMAGE = '/src/assets/images/ebook_glucose_guide_1796010752309.jpg';
-export const COURSE_THUMB_IMAGE = '/src/assets/images/course_nutrition_thumb_1796010752666.jpg';
+// Import images so Vite can resolve, fingerprint, and bundle them for production.
+// Keep these files in: src/assets/images/
+import clinicHeroImage from '../assets/images/diacare_clinic_hero_1796010752178.jpg';
+import ebookCoverImage from '../assets/images/ebook_glucose_guide_1796010752309.jpg';
+import courseThumbImage from '../assets/images/course_nutrition_thumb_1796010752666.jpg';
+
+export const CLINIC_HERO_IMAGE = clinicHeroImage;
+export const EBOOK_COVER_IMAGE = ebookCoverImage;
+export const COURSE_THUMB_IMAGE = courseThumbImage;
 
 export const SEED_CLINICS: ClinicBranch[] = [
   {

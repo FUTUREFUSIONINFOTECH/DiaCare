@@ -3,55 +3,53 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
 
-export default defineConfig(() => {
-  return {
-    // GitHub Pages repository path
-    base: '/DiaCare/',
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-    plugins: [
-      react(),
-      tailwindcss(),
+export default defineConfig(() => ({
+  // GitHub Pages repository path
+  base: '/DiaCare/',
 
-      // Copies src/assets into dist/ so root-relative URLs
-      // like "/src/assets/images/..." still resolve.
-      // Do not remove.
-      {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
+  plugins: [
+    react(),
+    tailwindcss(),
 
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
+    // Copy src/assets into dist/src/assets
+    {
+      name: 'copy-unbundled-src-assets',
+      apply: 'build',
 
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {
-              recursive: true,
-              force: true,
-            });
-          }
-        },
-      },
-    ],
+      closeBundle() {
+        const distDir = path.resolve(__dirname, 'dist');
+        const srcAssets = path.resolve(__dirname, 'src/assets');
+        const distAssets = path.resolve(distDir, 'src/assets');
 
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
+        if (fs.existsSync(srcAssets)) {
+          fs.mkdirSync(distAssets, { recursive: true });
+
+          fs.cpSync(srcAssets, distAssets, {
+            recursive: true,
+            force: true,
+          });
+
+          console.log('Successfully copied src/assets to dist/src/assets');
+        }
       },
     },
+  ],
 
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify.
-      hmr: process.env.DISABLE_HMR !== 'true',
-
-      // Disable file watching when DISABLE_HMR is true.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, '.'),
     },
-  };
-});
+  },
+
+  server: {
+    // Keep AI Studio HMR behavior unchanged
+    hmr: process.env.DISABLE_HMR !== 'true',
+    watch: process.env.DISABLE_HMR === 'true' ? null : {},
+  },
+}));
